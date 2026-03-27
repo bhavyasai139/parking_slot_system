@@ -1,0 +1,485 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Default: DARK THEME */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #1e293b 0, #020617 50%, #000000 100%);
+  color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- LIGHT THEME OVERRIDES ---------- */
+
+body[data-theme="light"] {
+  background: #f3f4f6;          /* light grey / almost white */
+  color: #0f172a;               /* dark text */
+}
+
+/* Cards become white in light mode */
+body[data-theme="light"] .card {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #e5e7eb;
+}
+
+/* Nav bar brighter in light mode */
+body[data-theme="light"] .dashboard-nav {
+  background: linear-gradient(to right, #2563eb, #38bdf8);
+  color: #f9fafb;
+}
+
+/* Auth card light in light mode */
+body[data-theme="light"] .auth-card {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #e5e7eb;
+}
+
+body[data-theme="light"] .auth-title {
+  color: #111827;
+}
+
+body[data-theme="light"] .auth-subtitle {
+  color: #4b5563;
+}
+
+/* Hero car section text darker in light mode */
+body[data-theme="light"] .hero-title {
+  color: #111827;
+}
+
+body[data-theme="light"] .hero-subtitle {
+  color: #4b5563;
+}
+
+/* MyBookings table (already white) works nicely in both themes */
+
+/* ------------------------------------------- */
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+.app-root {
+  min-height: 100vh;
+}
+
+/* Auth pages */
+
+.auth-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.auth-card {
+  background: radial-gradient(circle at top left, #111827, #020617);
+  padding: 32px 28px;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.auth-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.auth-subtitle {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-form input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #4b5563;
+  outline: none;
+  font-size: 14px;
+  background: #020617;
+  color: #e5e7eb;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.auth-form input::placeholder {
+  color: #6b7280;
+}
+
+.auth-form input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+  background: #020617;
+}
+
+.btn-primary {
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(to right, #22c55e, #38bdf8);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+  opacity: 0.97;
+}
+
+.btn-link {
+  border: none;
+  background: none;
+  color: #38bdf8;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-footer-text {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Dashboard */
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.dashboard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: linear-gradient(to right, rgba(15, 23, 42, 0.98), rgba(30, 64, 175, 0.95));
+  color: #f9fafb;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dashboard-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: radial-gradient(circle at top left, #22c55e, #0ea5e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  animation: floatBrand 3s ease-in-out infinite;
+}
+
+@keyframes floatBrand {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: #d1d5db;
+}
+
+.dashboard-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  font-size: 13px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.btn-ghost {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #64748b;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(30, 64, 175, 0.7);
+  border-color: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.dashboard-grid {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Cards */
+
+.card {
+  background: radial-gradient(circle at top left, #0f172a, #020617);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Hero / car section on right */
+
+.hero-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.hero-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.hero-illustration {
+  width: 110px;
+  height: 80px;
+  position: relative;
+  overflow: visible;
+}
+
+.car-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top left, #0ea5e9, #22c55e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 16px 40px rgba(56, 189, 248, 0.65);
+  animation: bounceCar 2.2s ease-in-out infinite;
+}
+
+.car-shadow {
+  position: absolute;
+  left: 14px;
+  bottom: 4px;
+  width: 60px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.9), transparent);
+  filter: blur(5px);
+  opacity: 0.9;
+}
+
+@keyframes bounceCar {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Slot grid */
+
+.slot-grid-container {
+  margin-top: 8px;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.slot-button {
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid #1f2937;
+  font-size: 13px;
+  background: linear-gradient(to bottom, #064e3b, #022c22);
+  cursor: pointer;
+  color: #d1fae5;
+  transition: transform 0.08s ease, box-shadow 0.08s ease,
+    border-color 0.08s ease, background 0.08s ease, opacity 0.08s ease;
+}
+
+.slot-button.booked {
+  background: linear-gradient(to bottom, #7f1d1d, #450a0a);
+  color: #fecaca;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.slot-button.selected {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);
+  transform: translateY(-1px);
+}
+
+.slot-label {
+  font-weight: 600;
+}
+
+.slot-status {
+  font-size: 11px;
+  color: #bae6fd;
+}
+
+/* Booking form */
+
+.booking-form {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.booking-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Inputs light to keep calendar icon visible in both themes */
+.booking-form input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.booking-form input::placeholder {
+  color: #6b7280;
+}
+
+.booking-form input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+.booking-form input::-webkit-calendar-picker-indicator {
+  filter: invert(0);
+  opacity: 0.9;
+}
+
+/* Legend */
+
+.legend {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  margin-top: 8px;
+  color: #9ca3af;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.legend-free {
+  background: #22c55e;
+}
+
+.legend-booked {
+  background: #ef4444;
+}
